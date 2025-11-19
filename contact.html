@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us</title>
+  <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+
+<section class="contact-section">
+  <div class="contact-container">
+
+    <!-- LEFT SIDE — Contact Form -->
+    <div class="contact-form">
+      <h2>Contact Us</h2>
+      <form id="contact-form">
+        <input type="text" placeholder="Enter Your Name" required>
+        <input type="email" placeholder="Enter Your Email" required>
+        <textarea placeholder="Enter Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+
+    <!-- RIGHT SIDE — Reach Us -->
+    <div class="reach-us">
+      <h2>Reach Us</h2>
+      <p><strong>Address:</strong><br> Shree Ram Papad, Alkapuri Society, Sarsa</p>
+      <p><strong>Phone:</strong><br> +91 8154042066</p>
+      <p><strong>Email:</strong><br> rushi@gmail.com</p>
+      <p><strong>Working Hours:</strong><br> Mon – Sat : 9:00 AM – 7:00 PM</p>
+    </div>
+
+  </div>
+</section>
+
+<script>
+document.getElementById("contact-form").addEventListener("submit", function(e) {
+  e.preventDefault();
+  alert("Message sent successfully!");
+});
+</script>
+
+
+<script>
+document.getElementById("contact-form").addEventListener("submit", function(e) {
+  e.preventDefault();
+  alert("Message sent successfully!");
+});
+</script>
+
+</body>
+</html>

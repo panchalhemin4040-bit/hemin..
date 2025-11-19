@@ -1,0 +1,357 @@
+/* =========================================================
+   CLEAN + FIXED + PERFECT 3D CUBE WEBSITE CSS
+   ========================================================= */
+
+/* Colors & Theme */
+:root{
+  --red:#b71c1c;
+  --deep-red:#8b0f0f;
+  --yellow:#ffcc00;
+  --muted:#f3e8d8;
+  --card: rgba(255,255,255,0.03);
+  --radius:14px;
+  font-family: 'Noto Sans', system-ui, Arial, sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Background */
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(255,204,0,0.06), transparent 10%),
+    linear-gradient(120deg, var(--red) 0%, #d93a2a 35%, var(--yellow) 100%);
+  color:var(--muted);
+}
+
+/* ===================== TOP BAR ======================= */
+.topbar{position:fixed;left:16px;right:16px;top:12px;display:flex;justify-content:space-between;align-items:center;z-index:80}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--yellow),#ffd84d);display:flex;align-items:center;justify-content:center;color:#611111;font-weight:900;box-shadow:0 8px 30px rgba(0,0,0,0.35)}
+.brand-name{font-weight:700;font-size:14px;color:rgba(255,255,255,0.95);text-transform:lowercase}
+.icons{display:flex;gap:10px;align-items:center}
+
+.icon-btn{
+  width:48px;height:48px;border-radius:10px;background:rgba(255,255,255,0.06);
+  border:0;color:var(--muted);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;position:relative;
+}
+.icon-btn svg{width:20px;height:20px;fill:var(--muted)}
+.icon-btn:hover{transform:translateY(-6px);background:rgba(255,255,255,0.09)}
+
+.icon-btn[data-name]:hover::after{
+  content: attr(data-name);
+  position:absolute;
+  top:58px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:6px 10px;
+  background:#fff;
+  color:var(--deep-red);
+  border-radius:8px;
+  font-weight:700;
+  white-space:nowrap;
+  box-shadow:0 8px 24px rgba(0,0,0,0.35);
+}
+
+/* ===================== HERO + CUBE ======================= */
+.stage{padding-top:110px}
+.hero{max-width:1200px;margin:28px auto;padding:26px;display:flex;gap:24px;align-items:center;justify-content:center}
+
+/* Cube wrapper */
+.cube-wrap{
+  width:320px;height:320px;
+  display:flex;align-items:center;justify-content:center;
+  perspective:1200px;
+}
+
+.cube{
+  width:220px;height:220px;position:relative;
+  transform-style:preserve-3d;
+  animation: spin 10s linear infinite;
+  transition: transform .6s;
+}
+.cube:hover{animation-play-state:paused;transform:scale(1.04)}
+
+.face{
+  position:absolute;
+  width:220px;height:220px;
+  left:0;top:0;
+  border-radius:12px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));
+  box-shadow:0 18px 60px rgba(0,0,0,0.45);
+}
+
+/* Cube 6 Faces FIXED */
+.face-front{transform:translateZ(110px)}
+.face-back{transform:rotateY(180deg) translateZ(110px)}
+.face-right{transform:rotateY(90deg) translateZ(110px)}
+.face-left{transform:rotateY(-90deg) translateZ(110px)}
+.face-top{transform:rotateX(90deg) translateZ(110px)}
+.face-bottom{transform:rotateX(-90deg) translateZ(110px)}
+
+.face img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.face-label{
+  position:absolute;
+  left:12px;
+  bottom:10px;
+  background:linear-gradient(90deg,var(--yellow),#ffd84d);
+  color:#5a0f0f;
+  padding:6px 10px;
+  border-radius:999px;
+  font-weight:800
+}
+
+@keyframes spin{
+  from{transform:rotateX(10deg) rotateY(0deg)}
+  to{transform:rotateX(10deg) rotateY(360deg)}
+}
+
+/* ===================== HERO TEXT ======================= */
+.hero-info{max-width:520px}
+.hero-info h1{margin:0;font-size:34px;color:#fff;letter-spacing:0.6px}
+.subtitle{margin-top:8px;opacity:0.95}
+.price-note{margin-top:12px;color:var(--yellow);font-weight:800}
+.hero-actions{margin-top:18px;display:flex;gap:12px}
+
+.btn{
+  padding:10px 14px;border-radius:10px;border:0;
+  background:var(--deep-red);color:var(--muted);
+  font-weight:800;cursor:pointer;
+}
+.btn.outline{background:transparent;border:2px solid rgba(255,255,255,0.08)}
+.btn:hover{transform:scale(1.05);box-shadow:0 8px 25px rgba(255,204,0,0.7)}
+
+/* ===================== PRODUCTS ======================= */
+.products{max-width:1200px;margin:26px auto;padding:20px}
+.products h2{margin:0 0 12px;color:#fff}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:18px
+}
+
+.card{
+  background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(0,0,0,0.02));
+  padding:12px;border-radius:12px;
+  box-shadow:0 12px 40px rgba(0,0,0,0.45);
+  text-align:center
+}
+.thumb {
+  width: 100%;
+  aspect-ratio: 3 / 3;     /* Perfect square */
+  border-radius: 12px;
+  overflow: hidden;
+  background: #eee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;       /* Perfect crop */
+  object-position: center;
+  display: block;
+}
+
+.card h3{margin:10px 0 6px;color:#fff}
+.meta{color:var(--yellow);font-weight:800}
+
+.card-actions{
+  margin-top:10px;
+  display:flex;
+  gap:8px;
+  justify-content:center;
+}
+
+/* Consistent Button Animation */
+.open-btn,
+.add-cart-btn,
+.buy-now-btn{
+  background:linear-gradient(45deg,#ff0a0a,#ff8c00,#ffd500);
+  background-size:400% 400%;
+  animation:globalBtnAnim 4s ease infinite;
+  color:white !important;
+  border:none;
+  padding:10px 18px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:700;
+  transition:0.3s;
+  box-shadow:0 0 12px rgba(255,136,0,0.7);
+}
+.open-btn:hover,
+.add-cart-btn:hover,
+.buy-now-btn:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 22px rgba(255,200,0,1);
+}
+
+@keyframes globalBtnAnim{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* ===================== VIEWER MODAL ======================= */
+.viewer{
+  position:fixed;inset:0;display:none;
+  align-items:center;justify-content:center;
+  background:rgba(0,0,0,0.6);z-index:220
+}
+.viewer.show{display:flex}
+
+.viewer-box{
+  width:88%;max-width:920px;
+  background:#111;
+  padding:14px;border-radius:12px;color:var(--muted)
+}
+
+.viewer-close{
+  position:absolute;right:28px;top:22px;
+  background:transparent;border:0;color:#fff;font-size:18px;cursor:pointer
+}
+
+.gallery{
+  display:flex;gap:8px;flex-wrap:wrap;padding:6px;
+}
+.gallery img{
+  width:180px;height:120px;
+  border-radius:8px;object-fit:cover
+}
+
+/* ===================== CART ======================= */
+.cart{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  z-index:1000;
+}
+.cart.show{display:flex;align-items:center;justify-content:center}
+
+.cart-box{
+  background:#222;color:#fff;
+  padding:30px;width:400px;
+  border-radius:15px;text-align:center;
+  position:relative;
+  box-shadow:0 0 30px #ffcc00;
+}
+
+.cart-close{
+  position:absolute;right:16px;top:16px;
+  background:none;border:none;color:#fff;
+  font-size:24px;cursor:pointer;
+}
+
+#cartList p{margin:10px 0}
+.cart-sub{margin-top:15px;font-weight:bold}
+
+.cart-actions .btn{
+  margin-top:10px;
+  padding:10px 20px;
+  border-radius:8px;
+  background:linear-gradient(45deg,#ff6600,#ffcc00);
+  color:#fff;font-weight:800;
+}
+
+/* Toast */
+.toast{
+  position:fixed;
+  left:50%;bottom:100px;
+  transform:translateX(-50%);
+  background:rgba(0,0,0,0.75);
+  padding:8px 12px;
+  border-radius:10px;
+  color:#fff;
+  z-index:400;
+}
+
+/* ===================== RESPONSIVE ======================= */
+@media(max-width:880px){
+  .hero{flex-direction:column;gap:16px;padding:16px}
+  .cube-wrap{width:260px;height:260px}
+  .cube{width:180px;height:180px}
+  .face{width:180px;height:180px}
+}
+
+
+
+.img-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.3s;
+  z-index: 1000;
+}
+
+.img-popup img {
+  max-width: 80%;
+  max-height: 80%;
+  border-radius: 10px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.5);
+}
+
+.close-popup {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 2rem;
+  color: #fff;
+  cursor: pointer;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Optional: Add cart & button styling */
+.addToCart {
+  padding: 5px 10px;
+  background-color: #ff9800;
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+#cartBtn {
+  padding: 5px 15px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+
+
+
+
+
+

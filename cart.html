@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart - Shree Ram Papad</title>
+  <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+  <h2>Choose Your Products</h2>
+  <div id="products">
+    <div class="product">
+      <span>Mathiya - ₹200</span>
+      <input type="number" min="0" value="0" id="qty-mathiya">
+    </div>
+    <div class="product">
+      <span>Papad - ₹200</span>
+      <input type="number" min="0" value="0" id="qty-papad">
+    </div>
+    <div class="product">
+      <span>Chorafadi - ₹200</span>
+      <input type="number" min="0" value="0" id="qty-chorafadi">
+    </div>
+    <div class="product">
+      <span>Papdi - ₹200</span>
+      <input type="number" min="0" value="0" id="qty-papdi">
+    </div>
+  </div>
+
+  <button id="add-to-cart">Add to Cart</button>
+  <p id="cart-msg" style="color:green;"></p>
+  <a href="buynow.html"><button>Go to Buy Now</button></a>
+
+  <script src="cart.js"></script>
+</body>
+</html>

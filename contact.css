@@ -1,0 +1,160 @@
+.contact-section {
+  width: 100%;
+  padding: 60px 0;
+  background: #f5f7fa;
+  display: flex;
+  justify-content: center;
+}
+
+.contact-container {
+  width: 80%;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.contact-form, .reach-us {
+  width: 45%;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+.contact-form h2, .reach-us h2 {
+  margin-bottom: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+.contact-form textarea {
+  height: 120px;
+  resize: none;
+}
+
+.contact-form button {
+  width: 100%;
+  padding: 12px;
+  background: #007bff;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact-form button:hover {
+  background: #0056b3;
+}
+
+.reach-us p {
+  margin: 12px 0;
+  font-size: 16px;
+}
+
+/* Overall section styling */
+.contact-section {
+  width: 100%;
+  padding: 60px 0;
+  background: linear-gradient(45deg, #ff0000, #ffcc00, #ff6600, #ff0000);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #fff;
+}
+
+/* 3D animated gradient effect */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.contact-container {
+  width: 80%;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+/* Contact Form Styling */
+.contact-form, .reach-us {
+  width: 45%;
+  background: rgba(0,0,0,0.5);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.4);
+}
+
+.contact-form h2, .reach-us h2 {
+  margin-bottom: 20px;
+  color: #ffd700; /* Gold-ish heading */
+  text-shadow: 1px 1px 5px #000;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+.contact-form textarea {
+  height: 120px;
+  resize: none;
+}
+
+.contact-form button {
+  width: 100%;
+  padding: 12px;
+  background: #ffcc00;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #900;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact-form button:hover {
+  background: #ffd633;
+  box-shadow: 0 0 15px #ffcc00;
+}
+
+/* Reach Us Styling */
+.reach-us p {
+  margin: 12px 0;
+  font-size: 16px;
+  color: #fff;
+  text-shadow: 1px 1px 3px #000;
+}
+
+.contact-container {
+  width: 80%;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: nowrap; /* upar-niche na ho, side by side ho */
+  gap: 20px; /* dono me thoda space */
+}
+
+/* Responsive fix for mobile */
+@media screen and (max-width: 900px) {
+  .contact-container {
+    flex-wrap: wrap; /* chhote screen me upar-niche ho jaye */
+  }
+}

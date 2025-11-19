@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — Shri Ram Papad</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Place Your Order</h2>
+
+<form id="orderForm" method="POST" action="submit_order.php">
+  <label>Name:</label>
+  <input type="text" name="name" required>
+
+  <label>Email:</label>
+  <input type="email" name="email" required>
+
+  <label>Phone:</label>
+  <input type="text" name="phone">
+
+  <label>Address:</label>
+  <textarea name="address" required></textarea>
+
+  <input type="hidden" name="products" id="formProducts">
+  <input type="hidden" name="subtotal" id="formSubtotal">
+
+  <button type="submit">Place Order</button>
+</form>
+
+<script src="script.js"></script>
+<script>
+// Populate hidden fields with cart data
+const cart = JSON.parse(localStorage.getItem('sr_cart') || '[]');
+document.getElementById('formProducts').value = JSON.stringify(cart);
+
+let subtotal = 0;
+cart.forEach(item => subtotal += item.qty * item.price);
+document.getElementById('formSubtotal').value = subtotal;
+</script>
+
+</body>
+</html>

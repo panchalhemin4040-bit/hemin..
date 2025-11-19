@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Place Your Order</title>
+  <link rel="stylesheet" href="buynow.css">
+</head>
+<body>
+
+  <section class="order-section">
+    <h2>Place Your Order</h2>
+
+    <!-- Order Form -->
+    <form id="order-form">
+      <!-- Hidden inputs for cart -->
+      <input type="hidden" id="productsInput" value="">
+      <input type="hidden" id="subtotalInput" value="">
+
+      <input type="text" id="full-name" placeholder="Full Name" required>
+      <input type="text" id="address" placeholder="Address" required>
+      <input type="text" id="pincode" placeholder="Pincode" required>
+      <input type="text" id="mobile" placeholder="Mobile No" required>
+
+      <button type="submit">Submit Order</button>
+    </form>
+
+    <!-- View Latest Order -->
+    <button id="view-order-btn">View My Latest Order</button>
+    <div id="order-details" style="display:none;">
+      <h3>Your Latest Order Details:</h3>
+      <p id="order-summary"></p>
+    </div>
+  </section>
+
+  <script type="module" src="buynow.js"></script>
+</body>
+</html>
